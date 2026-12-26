@@ -134,9 +134,6 @@
               ]
             }
           },
-          "model": {
-            "type": "string"
-          },
           "video": {
             "type": "string",
             "pattern": "^[\\w-]{11}$"

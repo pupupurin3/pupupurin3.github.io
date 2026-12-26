@@ -1,22 +1,18 @@
 import { asset } from '../lib/asset'
 
-export type Tool = 'maya' | 'blender' | 'three' | 'unity'
-
-export interface ShowcaseModel {
+export interface Showcase {
+  /** Slug of the project it belongs to. */
+  slug: string
   name: string
-  /** A .glb path or a built-in procedural model key. */
-  model: string
-  /** When it was made, shown as written (e.g. "Oct 2026"). */
-  date?: string
-  /** Programs used, shown as their icons. */
-  tools: Tool[]
+  tools: string
+  image: string
+  alt: string
+  /** Set for a render on a light plain backdrop, to blend the backdrop into the panel. */
+  blend?: boolean
 }
 
-// The models the hero scrolls through, in order. To add one, export a .glb
-// into public/models and add an entry here.
-export const heroModels: ShowcaseModel[] = [
-  { name: 'Angela', model: asset('models/angela.glb'), date: undefined, tools: ['maya'] }, // TODO: date
-  { name: 'Street Corner', model: asset('models/street-corner.glb'), date: undefined, tools: ['maya'] }, // TODO: date
-  { name: 'Mars Terrain', model: 'mars', date: undefined, tools: ['three'] }, // TODO: date
-  { name: '3D Maze', model: 'maze', date: undefined, tools: ['three'] }, // TODO: date
+// The renders shown in the hero panel, in order.
+export const showcase: Showcase[] = [
+  { slug: 'angela-toy-figure', name: 'Angela', tools: 'Maya + Arnold', image: asset('img/angela-pose.webp'), alt: 'Angela, a chibi figure with light blue hair and a navy coat', blend: true },
+  { slug: 'street-corner', name: 'Street Corner', tools: 'Maya', image: asset('img/hero-model.png'), alt: 'A street corner diorama with a vending machine, power pole and balcony' },
 ]

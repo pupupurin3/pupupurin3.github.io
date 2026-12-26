@@ -2,20 +2,13 @@ import { asset } from '../lib/asset'
 
 // All of the site's text lives in src/content, so updating the portfolio
 // never means touching a component. Projects live in packages/shared, since
-// the API serves them too.
+// the API uses them too.
 
 export const profile = {
   name: 'Noah Matsukuma',
   nameJa: '松隈 埜天',
-  handle: 'Purin',
   roles: ['Game Developer', 'Programmer', '3D Modeller'],
-  headline: 'Programmer and 3D artist building renderers, games and interactive worlds.',
-  intro: "I'm a computer science student at El Camino College. I write renderers and games, model 3D characters and scenes, and build interactive things for the web.",
-  heroImage: asset('img/hero-model.png'),
   heroPhoto: asset('img/hero-sunfaded.jpg'),
-  heroPhotoTall: asset('img/hero-sunfaded-tall.jpg'),
-  // Street corner diorama (exported from Maya as OBJ, converted to .glb).
-  heroModel: asset('models/street-corner.glb'),
   avatar: asset('img/avatar.jpg'),
   email: 'noah.mtskm@gmail.com',
   github: 'https://github.com/pupupurin3',

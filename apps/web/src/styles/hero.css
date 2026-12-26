@@ -1,11 +1,10 @@
 /* ---------- Hero ---------- */
-/* Editorial split: name and links on white, a slanted panel with a live
-   model on the right, and a "new" strip along the bottom. */
+/* Editorial split: name and links on white, a slanted panel of renders on the right. */
 .hero {
   position: relative; display: grid; grid-template-columns: minmax(360px, 42%) 1fr; min-height: max(100svh, 640px);
   isolation: isolate; overflow: hidden;
 }
-.hero-text { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: 0; padding: 56px 32px 120px clamp(24px, 4vw, 64px); container-type: inline-size; }
+.hero-text { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: 0; padding: 56px 32px 56px clamp(24px, 4vw, 64px); container-type: inline-size; }
 .hero-kicker { display: flex; gap: 18px; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 22px; }
 .hero-title { font-family: var(--display); font-weight: 400; font-size: min(clamp(3rem, 5.4vw, 6rem), calc(100cqi / 6.4)); line-height: 0.86; letter-spacing: -0.05em; color: var(--text); }
 .hero-word { display: block; white-space: nowrap; }
@@ -22,52 +21,36 @@
 }
 .hero-links a:hover { color: var(--accent); transform: translateX(6px); background-image: radial-gradient(circle, var(--accent) 1px, transparent 1.4px); }
 .hero-link-no { font-family: var(--mono); font-size: 0.7rem; color: var(--faint); }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
 
-.hero-panel { position: relative; z-index: 1; }
-.hero-panel-inner { position: absolute; inset: 0; overflow: hidden; background: var(--pale); }
-/* Pinned hero: the section is taller than the screen and the hero sticks
-   while the white side sweeps across the panel. */
-.hero-wrap.pinned { height: calc(100svh + var(--steps, 2) * 60svh); }
-.hero-wrap.pinned .hero { position: sticky; top: 0; height: 100svh; min-height: 0; }
-.hero-panel-bg { position: absolute; inset: -60px -40px; will-change: transform; background: 50% 100% / cover no-repeat; opacity: 0.55; filter: saturate(0.6); }
-.hero-panel-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(227, 238, 246, 0.9)); }
-.hero-panel-no { position: absolute; top: 18px; right: 28px; font-family: var(--display); font-size: clamp(4rem, 10vw, 9rem); line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--navy); opacity: 0.5; pointer-events: none; }
-.hero-float-layer, .hero-float { position: absolute; inset: 0; }
-.hero-float { animation: hero-float 7s ease-in-out infinite; }
+.hero-panel { position: relative; z-index: 1; overflow: hidden; background: var(--pale); }
+.hero-panel-bg { position: absolute; inset: 0; background: 50% 100% / cover no-repeat; opacity: 0.55; filter: saturate(0.6); }
+.hero-panel-no { position: absolute; top: 18px; right: 28px; font-family: var(--display); font-size: clamp(4rem, 10vw, 9rem); line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--navy); opacity: 0.5; }
+.hero-render { position: absolute; inset: 0; padding: 9% 12% 9% 16%; }
+.hero-render img { width: 100%; height: 100%; object-fit: contain; animation: hero-float 7s ease-in-out infinite; }
+/* The render's plain grey backdrop (#cdcdcd) is lifted to white and multiplied away, so the figure sits on the photo. */
+.hero-render.blend { padding: 0 0 0 6%; mix-blend-mode: multiply; filter: brightness(1.245); }
+.hero-render.blend img { object-fit: cover; }
 @keyframes hero-float { 0%, 100% { transform: translateY(-9px); } 50% { transform: translateY(9px); } }
-@media (prefers-reduced-motion: reduce) { .hero-float { animation: none; } }
-.hero-viewer.model-viewer { position: absolute; inset: 0; background: transparent; }
-.hero-viewer .viewer-hint { display: none; }
+@media (prefers-reduced-motion: reduce) { .hero-render img { animation: none; } }
 
-.hero-dots { position: absolute; z-index: 2; right: 26px; top: 50%; translate: 0 -50%; display: grid; gap: 4px; }
-.hero-dots button { display: grid; place-items: center; width: 22px; height: 22px; }
+.hero-dots { position: absolute; right: 26px; top: 50%; translate: 0 -50%; display: grid; gap: 4px; }
+.hero-dots button { display: grid; place-items: center; width: 28px; height: 28px; }
 .hero-dots span { width: 7px; height: 7px; border-radius: 50%; background: color-mix(in srgb, var(--navy) 30%, transparent); transition: transform 0.35s var(--ease), background 0.2s, border-radius 0.35s; }
 .hero-dots button:hover span { background: var(--navy); }
 .hero-dots button.on span { width: 10px; height: 10px; border-radius: 1px; transform: rotate(45deg); background: transparent; border: 1.5px solid var(--accent); }
-.hero-model-meta { position: absolute; z-index: 2; right: 24px; bottom: 28px; }
-.hero-model-card { display: grid; grid-template-columns: auto auto; align-items: center; justify-items: end; gap: 2px 14px; padding: 12px 16px; text-align: right;
-  background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(8px); border-left: 2px solid var(--accent); }
-.hero-model-count { grid-column: 1 / -1; font-family: var(--mono); font-size: 0.7rem; color: var(--accent); }
-.hero-model-card strong { grid-column: 1 / -1; font-family: var(--display); font-weight: 400; font-size: 1.5rem; letter-spacing: -0.02em; color: var(--navy); line-height: 1.1; }
-.hero-model-card time { font-family: var(--mono); font-size: 0.75rem; color: var(--navy); }
-.hero-model-tools { grid-column: 2; display: flex; gap: 8px; color: var(--navy); }
-.tool-icon { display: block; }
-.hero-new {
-  position: absolute; z-index: 3; left: 0; bottom: 28px; display: flex; align-items: center; gap: 14px; max-width: min(560px, 92vw);
-  padding: 12px 22px 12px clamp(24px, 4vw, 64px); text-align: left; font-size: 0.9rem; color: #fff; background: var(--accent);
-  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%); transition: padding 0.3s var(--ease);
+.hero-card {
+  position: absolute; right: 24px; bottom: 28px; display: grid; justify-items: end; gap: 2px; padding: 12px 16px; text-align: right; font-size: 0.8rem; color: var(--navy);
+  background: rgba(255, 255, 255, 0.72); backdrop-filter: blur(8px); border-left: 2px solid var(--accent); transition: background 0.2s;
 }
-.hero-new:hover { padding-right: 34px; }
-.hero-new-tag { font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; padding: 1px 7px; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 4px; }
+.hero-card:hover { background: #fff; }
+.hero-card-no { font-family: var(--mono); font-size: 0.7rem; color: var(--accent); }
+.hero-card strong { font-family: var(--display); font-weight: 400; font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.1; }
 
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; min-height: auto; }
-  .hero-text { padding: 96px 20px 28px; }
-  .hero-panel { margin: 0; height: 72svh; min-height: 420px; }
+  .hero-text { padding: 72px 20px 36px; }
   /* On phones the panel slants across its top edge instead. */
-  .hero-panel { clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 100%) !important; }
-    .hero-model-meta { right: 16px; bottom: 76px; }
+  .hero-panel { height: 64svh; min-height: 420px; clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 100%) !important; }
+  .hero-card { right: 16px; bottom: 20px; }
   .hero-dots { right: 10px; }
-  .hero-new { bottom: 16px; padding-left: 20px; font-size: 0.82rem; }
 }

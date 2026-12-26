@@ -1,9 +1,4 @@
-/* ---------- Work ---------- */
-.segmented, .filters { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; margin-bottom: 24px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
-.segmented button, .filters button { position: relative; padding: 6px 14px; font-size: 0.85rem; color: var(--muted); border-radius: 999px; transition: color 0.2s; }
-.segmented button.on, .filters button.on { color: var(--text); }
-.segmented .label, .filter-label { position: relative; }
-.seg-pill, .filter-pill { position: absolute; inset: 0; background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 999px; }
+/* ---------- Projects ---------- */
 .card-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
 .card {
   position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; text-align: left;
@@ -14,14 +9,12 @@
 /* Media is cut on a slant, like the hero panel. */
 .card-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--surface-2); clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%); }
 .card-media-inner { width: 100%; height: 100%; }
-.card-media img, .detail-media img { width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
-.card-media img[src$='.webp'], .card-media img.cover-video { image-rendering: auto; }
+.card-media img, .detail-media img { width: 100%; height: 100%; object-fit: cover; }
 .cover-gen {
   width: 100%; height: 100%; display: grid; place-items: center;
   background: radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--c) 55%, transparent), transparent 60%), linear-gradient(160deg, color-mix(in srgb, var(--c) 30%, #111) , #111214);
 }
 .cover-gen span { font-family: var(--display); font-size: 3.2rem; letter-spacing: -0.04em; color: rgba(255, 255, 255, 0.85); }
-.pill { position: absolute; top: 12px; right: 12px; padding: 2px 9px; font-size: 0.72rem; font-weight: 600; color: var(--accent-ink); background: var(--accent); border-radius: 3px; }
 .card-body { padding: 8px 20px 22px; padding-right: 44px; }
 .card-body h3 { font-family: var(--display); font-weight: 400; font-size: 1.45rem; letter-spacing: -0.03em; }
 .card-meta { margin-top: 4px; font-size: 0.72rem; color: var(--accent); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.04em; }
@@ -32,16 +25,14 @@
 .backdrop { position: fixed; inset: 0; z-index: 80; background: var(--scrim); backdrop-filter: blur(6px); }
 .detail-wrap { position: fixed; inset: 0; z-index: 81; display: grid; place-items: center; padding: 20px; }
 .detail { position: relative; width: min(760px, 100%); max-height: 90vh; overflow: auto; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 20px; box-shadow: 0 40px 80px var(--shadow); }
-.detail-media { aspect-ratio: 16 / 9; background: var(--surface-2); overflow: hidden; }
-.detail-media .model-viewer { width: 100%; height: 100%; }
-.detail-media { position: relative; }
+.detail-media { position: relative; aspect-ratio: 16 / 9; background: var(--surface-2); overflow: hidden; }
 .detail-video { display: block; width: 100%; height: 100%; border: 0; }
-.detail-media img.detail-shot { position: absolute; inset: 0; image-rendering: auto; object-fit: contain; }
+.detail-media img.detail-shot { position: absolute; inset: 0; object-fit: contain; }
 .detail-thumbs { display: flex; gap: 8px; padding: 12px 28px 0; }
 .detail-thumbs button { width: 88px; aspect-ratio: 16 / 9; padding: 0; border: 2px solid transparent; border-radius: 4px; overflow: hidden; opacity: 0.6; transition: opacity 0.2s, border-color 0.2s; }
 .detail-thumbs button:hover { opacity: 0.9; }
 .detail-thumbs button.on { opacity: 1; border-color: var(--accent); }
-.detail-thumbs .thumb-3d { display: grid; place-items: center; font-family: var(--mono); font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--surface-2); }
+.detail-thumbs .thumb-video { display: grid; place-items: center; font-family: var(--mono); font-size: 0.8rem; font-weight: 600; color: var(--accent); background: var(--surface-2); }
 .detail-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .detail-body { padding: 24px 28px 28px; }
 .detail-body h3 { font-size: 1.8rem; letter-spacing: -0.03em; }
@@ -49,19 +40,3 @@
 .detail-body .card-meta { margin: 6px 0 14px; }
 .detail-body .tags { margin-top: 16px; }
 .detail-close { position: absolute; top: 14px; right: 14px; }
-
-/* ---------- Index: every project, leaning right ---------- */
-.index { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 40px 56px; margin-top: 88px; }
-.index-cat { display: flex; align-items: baseline; gap: 10px; font-family: var(--display); font-weight: 400; font-size: 1.6rem; letter-spacing: -0.03em; margin-bottom: 10px; }
-.index-cat span { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); }
-.index ul { list-style: none; margin: 0; padding: 0; }
-.index li { padding-left: calc(var(--i) * 10px); }
-.index-row {
-  display: grid; grid-template-columns: 1fr auto; gap: 0 12px; width: 100%; padding: 9px 0; text-align: left;
-  border-bottom: 1px solid var(--border); transition: color 0.2s, padding 0.3s var(--ease);
-}
-.index-row:hover { color: var(--accent); padding-left: 8px; }
-.index-title { font-weight: 500; }
-.index-tags { grid-column: 1; font-size: 0.78rem; color: var(--faint); }
-.index-status { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
-@media (max-width: 640px) { .index li { padding-left: 0; } }
