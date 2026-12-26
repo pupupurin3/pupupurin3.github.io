@@ -1,6 +1,5 @@
 /* Light theme only. */
 :root {
-  --sticker-back: #2f3a4f;
   color-scheme: light;
   --bg: #ffffff;
   --surface: #ffffff;
@@ -14,19 +13,11 @@
   --accent: #ff4f2e;
   --navy: #1d2150;
   --pale: #e3eef6;
-  --ice: #9fd0ea;
   --accent-ink: #ffffff;
-  --error: #c2362f;
-  --like: #e0456b;
   --primary-hover: #2b2b30;
   --glass: rgba(250, 250, 249, 0.78);
   --scrim: rgba(20, 20, 25, 0.35);
   --shadow: rgba(17, 17, 19, 0.14);
-  --wood: #c99a68;
-  --wood-dark: #a77848;
-  --shelf-back: #f1e5d4;
-  --radius: 16px;
-  --radius-sm: 10px;
   --display: 'Josefin Sans', 'Inter', system-ui, sans-serif;
   --rail: 0px;
   --sans: 'Inter', system-ui, -apple-system, sans-serif;
@@ -34,7 +25,7 @@
   --max: 1160px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
-body, .nav, .btn, .card, .tags span, kbd { transition-property: background-color, border-color, color; transition-duration: 0.3s; }
+body, .btn, .card, .tags span { transition-property: background-color, border-color, color; transition-duration: 0.3s; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
@@ -55,11 +46,6 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -0.02em; line-heig
 p { margin: 0; }
 ::selection { background: var(--accent); color: var(--accent-ink); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-kbd {
-  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px;
-  font-family: var(--mono); font-size: 0.72rem; color: var(--muted);
-  background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 6px;
-}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* Buttons, used everywhere. */

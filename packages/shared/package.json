@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Request/response schemas and constants shared by the site and the API.",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./projects": "./src/projects.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",

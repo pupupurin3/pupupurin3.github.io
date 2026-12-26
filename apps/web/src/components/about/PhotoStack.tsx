@@ -3,14 +3,14 @@ import { motion } from 'framer-motion'
 import { aboutPhotos } from '../../content/about'
 import { Reveal } from '../ui/Reveal'
 
-// Photos as overlapping sticker cards. Hover lifts and straightens one, click
+// Whole photos as overlapping prints. Hover lifts and straightens one, click
 // (or a quick tap) brings it to the front, and each can be dragged and flicked
 // around, springing back to its place on release.
 // Positions are percentages of the stack so it scales with its column.
 const POSE = [
-  { x: 0, y: 28, r: -4, w: 64 },
-  { x: 42, y: 56, r: 3, w: 56 },
-  { x: 52, y: 0, r: 4, w: 46 },
+  { x: 0, y: 24, r: -4, w: 60 },
+  { x: 40, y: 56, r: 3, w: 58 },
+  { x: 46, y: 2, r: 4, w: 52 },
 ] as const
 
 export function PhotoStack() {
@@ -23,7 +23,7 @@ export function PhotoStack() {
         return (
           <motion.figure
             key={ph.src}
-            className="sticker"
+            className="photo"
             style={{ left: `${pose.x}%`, top: `${pose.y}%`, width: `${pose.w}%`, aspectRatio: `${ph.w} / ${ph.h}`, zIndex: order.indexOf(i) + 1 }}
             initial={{ rotate: pose.r * 2.2, scale: 0.9 }}
             whileInView={{ rotate: pose.r, scale: 1 }}
@@ -38,8 +38,7 @@ export function PhotoStack() {
             onDragStart={() => front(i)}
             onTap={() => front(i)}
           >
-            <span className="sticker-back" style={{ clipPath: ph.backing }} aria-hidden="true" />
-            <img src={ph.src} alt={ph.alt} loading="lazy" draggable="false" style={ph.clip ? { clipPath: ph.clip } : undefined} />
+            <img src={ph.src} alt={ph.alt} loading="lazy" draggable="false" />
           </motion.figure>
         )
       })}

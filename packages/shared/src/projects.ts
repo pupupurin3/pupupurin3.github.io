@@ -3,44 +3,9 @@
 // about which projects exist. Blurbs followed by `// TODO` were written from
 // the repo name only and should be replaced with a real description.
 
-import { z } from 'zod'
+import type { Project, ProjectLink } from './project-schema'
 
-export const CATEGORIES = ['Projects', 'Simulations', 'Apps', '3D'] as const
-export type Category = (typeof CATEGORIES)[number]
-
-export const ProjectLinkSchema = z.object({
-  label: z.string(),
-  url: z.url(),
-})
-export type ProjectLink = z.infer<typeof ProjectLinkSchema>
-
-export const ProjectSchema = z.object({
-  /** URL-safe id, used by the API and in links. Never change it once live. */
-  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
-  title: z.string(),
-  category: z.enum(CATEGORIES),
-  featured: z.boolean().optional(),
-  status: z.string().optional(),
-  /** Path under the site's public/ folder, e.g. `img/blackjack.jpg`. */
-  image: z.string().optional(),
-  /** More screenshots (paths under public/) shown in the project's detail view. */
-  gallery: z.array(z.object({ src: z.string(), alt: z.string() })).optional(),
-  /** Accent colour for the generated cover when there is no image. */
-  color: z.string().regex(/^#[0-9a-f]{6}$/i),
-  tags: z.array(z.string()),
-  blurb: z.string(),
-  /** Repository name under the owner's GitHub account. */
-  repo: z.string().optional(),
-  links: z.array(ProjectLinkSchema).optional(),
-  /**
-   * Opens an interactive 3D viewer: a built-in procedural model key
-   * ('purin', 'mars', 'maze') or a path to a .glb under public/models.
-   */
-  model: z.string().optional(),
-  /** YouTube video id, shown in the project's detail view. */
-  video: z.string().regex(/^[\w-]{11}$/).optional(),
-}).meta({ id: 'Project' })
-export type Project = z.infer<typeof ProjectSchema>
+export type { Project, ProjectLink }
 
 export const projects = [
   {
@@ -59,17 +24,16 @@ export const projects = [
     color: '#3a4a8c',
     tags: ['Maya', 'Arnold', 'Character'],
     blurb: 'A chibi toy figure modelled in Maya and rendered in Arnold with a toon look. It went from a rough blockout of rounded shapes to a finished character with sculpted hair, a layered coat and hand-painted eyes.',
-    model: 'models/angela.glb',
   },
   {
     slug: 'street-corner',
     title: 'Street Corner',
     featured: true,
     category: '3D',
+    image: 'img/street-corner.webp',
     color: '#4f6d7a',
     tags: ['Maya', 'Diorama'],
     blurb: 'A street corner diorama with a vending machine, power pole and balcony, modelled in Maya.',
-    model: 'models/street-corner.glb',
   },
   {
     slug: 'diorama-render',
@@ -153,13 +117,11 @@ export const projects = [
   {
     slug: 'mars-simulation',
     title: 'Mars Simulation',
-    featured: true,
     category: 'Simulations',
     color: '#b5532f',
     tags: ['Simulation', '3D'],
     blurb: 'A simulation set on Mars.', // TODO
     repo: 'Project_MarsSimulation',
-    model: 'mars',
   },
   {
     slug: 'fractal-visualizer',
@@ -173,13 +135,11 @@ export const projects = [
   {
     slug: '3d-maze-maker',
     title: '3D Maze Maker',
-    featured: true,
     category: '3D',
     color: '#2f8f6f',
     tags: ['3D', 'Procedural'],
     blurb: 'A tool that generates 3D mazes.', // TODO
     repo: 'Project_3DMazeMaker',
-    model: 'maze',
   },
   {
     slug: 'student-manager-app',

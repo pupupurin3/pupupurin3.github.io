@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ProjectSchema } from './projects'
+import { ProjectSchema } from './project-schema'
 
 // Request and response bodies for the portfolio API. The API validates
 // against these and documents them in its OpenAPI spec; the site uses the
