@@ -1,6 +1,5 @@
 /* Light theme only. */
 :root {
-  --sticker-back: #2f3a4f;
   color-scheme: light;
   --bg: #ffffff;
   --surface: #ffffff;
